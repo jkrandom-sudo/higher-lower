@@ -140,7 +140,7 @@ def main_menu(input_func=input, out=sys.stdout):
                 return
             if result and result["score"] > 0:
                 name = input_func(i18n.t(lang, "name_prompt")).strip()
-                if name:
+                if name and len(name) <= 50:
                     score_mod.add(name, result["score"], result["difficulty"])
                     _print(out, i18n.t(lang, "saved"))
                 else:

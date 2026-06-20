@@ -1,5 +1,8 @@
 """Bilingual strings."""
 
+ALIASES = {"cn": "zh", "ch": "zh", "zh-CN": "zh", "zh-TW": "zh", "en-US": "en", "en-GB": "en"}
+
+
 STRINGS = {
     "en": {
         "title": "Higher Lower",
@@ -76,7 +79,15 @@ STRINGS = {
 }
 
 
+def _resolve_lang(lang):
+    """Resolve language code, including aliases."""
+    if lang in STRINGS:
+        return lang
+    return ALIASES.get(lang, "en")
+
+
 def t(lang, key, **kwargs):
+    lang = _resolve_lang(lang)
     text = STRINGS.get(lang, STRINGS["en"]).get(key, key)
     try:
         return text.format(**kwargs)
